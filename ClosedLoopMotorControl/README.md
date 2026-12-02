@@ -2,6 +2,13 @@
 
 The controller regulates the speed of four DC motors independently. A lookup table (LUT) estimates the PWM duty for each requested wheel speed. The controller measures speed from encoder edges and applies proportional-integral (PI) feedback to adjust the duty. Speed is measured in encoder counts per second (CPS). The single-channel encoders report speed magnitude, and the motor driver sets direction.
 
+**The library requires one working encoder on each of the four wheels.**
+
+## Benefits
+
+- **Full 8-bit speed command range.** `0` stops the wheel, and every value from `1` to `255` requests a distinct speed. With direct 8-bit PWM such as Arduino's `analogWrite()`, low duty values can leave the motor stationary until it overcomes static friction. This library applies a calibrated startup duty and then adjusts PWM to track the requested speed. The lowest sustainable speed depends on the motor, load, and encoder resolution.
+- **Per-wheel speed control without manual PWM offsets.** Send the same speed command to all four wheels. Each wheel uses its own calibration table and encoder feedback to hold the target speed within its operating range, even when the motors need different PWM duties.
+
 ## ESP32-S3 reference hardware
 
 The reference setup uses an ESP32-S3-WROOM-1-N16R8, a motor driver with PWM and direction inputs for each channel, and four optical encoders. The driver must stop driving a channel when its PWM input is LOW. Use a common ground between the ESP32, driver, and encoders, and confirm that encoder outputs are compatible with 3.3 V GPIO. Follow your driver's motor supply and input requirements.
