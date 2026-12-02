@@ -33,6 +33,10 @@ The defaults come from a forward sweep on the reference car. Breakaway duty, min
 
 The lookup tables use the all-wheel sweep to account for the motors operating together. The sketch calculates CPS from each count and its measurement duration, then multiplies the 8-bit duty by four to obtain the corresponding 10-bit duty. It prints the C++ declaration when every individual-wheel check passes and each wheel's all-wheel speeds are positive and strictly increasing. If export is withheld, use the CSV to find the wiring or speed measurement to check before rerunning the sweep. The reference adapter uses the forward table for both directions.
 
+The screenshot shows a calibration run from the `CalibrationTool` sketch, with measured wheel speeds and the resulting lookup table for each wheel.
+
+![Arduino Serial Monitor showing measured wheel speeds and four motor lookup tables](docs/motor-lut-capture.png)
+
 ## Use the library in a sketch
 
 The ESP32-S3 wrapper uses the reference pinout and tuning. Call its functions from one task. Call `updateMotorControl()` frequently so it can service the 20 ms feedback interval.
