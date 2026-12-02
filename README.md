@@ -45,9 +45,9 @@ The motor driver uses a HIGH direction signal for forward and a LOW PWM signal f
 | Peripheral | Reference settings |
 | --- | --- |
 | I²C bus and OLEDs | SDA GPIO 41, SCL GPIO 42, 400 kHz reference setting. The 0.91-inch SSD1306 is 128 × 32 at 7-bit address `0x3C` (`0x78` in U8g2), rotated 180°. The 0.96-inch SH1106 is 128 × 64 at `0x3D` (`0x7A` in U8g2), rotated to portrait. |
-| MPU6050 IMU | Shares the OLED I²C bus. Probe `0x68` and `0x69`. Use ±2 g acceleration and ±250°/s gyro ranges. The documented board mounting maps axes to `(-raw Y, -raw Z, raw X)`. |
+| MPU6050 IMU | Shares the OLED I²C bus. Probe `0x68` and `0x69`. Use ±2 g acceleration and ±250°/s gyro ranges. |
 | HC-SR04 sonar | Trigger GPIO 47 and echo GPIO 45. The sonar sketch uses a 25 ms echo timeout. Level-shift a 5 V echo before connecting it to the ESP32-S3 input. |
-| Sonar servo | GPIO 21, 50 Hz, 550–2400 µs pulse range, and 79° scan center in the sonar prototype. |
+| Sonar servo | GPIO 21, 50 Hz, 550–2400 µs pulse range, and a 90° reference scan center. |
 | Sharp analog IR distance sensors | Left GPIO 4 and right GPIO 5, with 10-bit ADC readings and 11 dB attenuation. The GP2Y0A21YK0F experiment takes a median of 25 samples. The GP2Y0A41SK experiment uses a 10 Hz low-pass filter. |
 | Status indicators | Red on GPIO 39, green on GPIO 40, and an onboard RGB pixel on GPIO 48. |
 
