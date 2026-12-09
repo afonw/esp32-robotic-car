@@ -9,6 +9,7 @@ The project builds on an introductory diploma-level robotics car. It uses a four
 | Subproject | What it provides |
 | --- | --- |
 | [Closed-Loop Motor Control](ClosedLoopMotorControl/) | A portable C++ speed controller, an ESP32-S3 Arduino adapter, a calibration sketch, and a serial bench-test sketch. |
+| [OLED Proximity Display](OLEDProximityDisplay/) | A reusable 64 × 128 portrait display for seven forward directions and two side readings. |
 
 The [PI tuning notes](ClosedLoopMotorControl/#floor-tuning) include the Wi-Fi telemetry sketch, two floor-test plots, and guidance on overshoot and deadband.
 
