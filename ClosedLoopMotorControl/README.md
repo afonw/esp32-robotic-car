@@ -31,6 +31,39 @@ The reference driver's forward direction is HIGH. The adapter uses 490 Hz, 10-bi
 
 The defaults come from a forward sweep on the reference car. Breakaway duty, minimum sustained speed, coast-down timing, PI tuning, and the ability to hold 77 CPS under load still need physical verification. Reverse bench results are also pending.
 
+## Lab 7 floor tuning
+
+The [Wi-Fi telemetry sketch](examples/Lab7_II_Straight_Telemetry/) records a 10-second straight run. After uploading it, join `Lab7-Telemetry` using the sketch’s `WIFI_PASSWORD`, then open `http://192.168.4.1`. Start **Straight Speed PI** on a clear lane and download the CSV after the motors stop. The test commands power **150**, equivalent to **45.29 encoder counts/s** on each wheel. Each wheel uses its own encoder and PI loop. Record the firmware version and settings alongside each CSV so repeat runs can be compared.
+
+The [Lab7_II driving sketch](examples/Lab7_II/) uses the same controller with power **120** (**36.24 counts/s**) and the sonar held at its **79°** center. In RUN it pings every 120 ms, stops at 40 cm or closer, and resumes after a valid reading above 50 cm. The driving sketch can load saved `motor_cal` settings over its default gains, kick duties, and lookup tables. The telemetry sketch's loaded feedforward profile is specific to the floor test. Build each example from its own folder with its companion controller files. Lab7_II also requires U8g2 and Adafruit NeoPixel.
+
+### Adjust Kp and Ki
+
+Each wheel calculates speed error as **ramped target minus measured speed**. The output combines feedforward duty with an immediate proportional correction and an integral that accumulates persistent error.
+
+| Setting | What to look for | How to tune |
+| --- | --- | --- |
+| `PATCH_KP = 7.0f` | A 1 counts/s error requests about 7 PWM counts of immediate correction on the 10-bit scale. A noisy speed estimate can make duty swing sharply. | Change one gain at a time. If short speed spikes still cause excessive duty swings after checking encoder timing, compare 7 with 6 while keeping Ki at 28. Check recovery from a load change as well as PWM variation. |
+| `PATCH_KI = 28.0f` | A 1 counts/s error sustained for 0.25 s adds about 7 PWM counts when integration is enabled and the output is unsaturated. | Check `integralDuty` as the wheel crosses target. If it keeps pushing in the direction of the overshoot, test 28 versus 24 at the same Kp. Compare overshoot and time in the speed band. |
+
+On launch, the controller blends from the last startup duty into PI over **50 ms** after valid speed feedback. Positive integration and the normal **+70 PWM** proportional limit become available when the measured and ramped speeds reach **98%** of target or **400 ms** elapses after valid feedback begins. Before that, positive P is capped at **+45 PWM counts** and negative integration is available. When a launch peak follows a large positive P correction, test the ramp or startup cap before changing both gains. The current loaded ramp is **280 counts/s²**.
+
+### Read the floor-test plots
+
+Both traces show independent speed PI at 280 counts/s², with the same 40–50 counts/s scale. These runs preceded the current +45 startup cap. Run 15 shows FR and RL reaching **47.74** and **47.37 counts/s** after both hit the former +70 P limit with zero integral during launch. At those later peaks, PWM was already falling. Run 16 reached **46.38** and **46.28 counts/s** on FR and RL. The difference between runs shows why repeat tests matter. Neither chart establishes the effect of the current cap.
+
+![Run 15 measured speed of all four wheels against a 45.29 counts/s target](docs/lab7-pi-run-15.png)
+
+![Run 16 follow-up measured speed on the same scale](docs/lab7-pi-run-16.png)
+
+Read the CSV's `measuredCps`, `rampedTargetCps`, `outputDuty`, `ffDuty`, `piDuty`, `integralDuty`, and `encoderPulses` together. If the speed estimate jumps and PWM drops on that sample, the controller is responding to the peak. A sharp speed drop while the count stays fixed can come from the overdue-pulse estimator. Raw edge timestamps or pulse gaps are needed to distinguish a pulse-timing artifact from a real brief change in wheel speed.
+
+### Set the deadband and score lock
+
+Set `config.powerDeadband = 1;` in the sketch’s `MotorSetup` to stop the wheel only on a zero command. This is the current default. Choose a larger value only if small input commands from your interface should map to stop, and verify commands just below and above it. The current controller applies individual PWM changes in one-count steps. To test a PWM hold experimentally, compare **0** with **3 duty counts** only after speed has settled and keep the same ramp, calibration, and gains. For that experiment, hold the last applied duty when the absolute difference from the requested duty is at most 3 counts and speed is locked. Apply larger changes in full and let STOP cut PWM immediately. Check whether fewer small PWM changes come at the expense of speed tracking. Each wheel has an independent speed loop.
+
+The telemetry sketch scores the loaded run within **±0.43%** of target using each wheel's one-second rolling average. All four must remain in the band for **200 ms**. Its Unloaded Baseline uses **±8%**. These are reporting tolerances. Compare the first-second peak, first hold, and hold through the end across multiple runs. Equal encoder speeds establish wheel-speed tracking. A marked floor or overhead recording is needed to verify the chassis path.
+
 ## Capture your lookup tables
 
 1. Open **File → Examples → ClosedLoopMotorControl → CaptureMotorCalibration**. Keep the chassis secured with all wheels free to turn. Upload the sketch and open Serial Monitor at 115200 baud with Newline.
