@@ -33,9 +33,8 @@ The defaults come from a forward sweep on the reference car. Breakaway duty, min
 
 ## Floor tuning
 
-The [Wi-Fi telemetry sketch](examples/Lab7_II_Straight_Telemetry/) records a 10-second straight run. After uploading it, join the Wi-Fi network specified by the sketch’s `WIFI_NAME` and `WIFI_PASSWORD`, then open `http://192.168.4.1`. Start **Straight Speed PI** on a clear lane and download the CSV after the motors stop. The test commands power **150**, equivalent to **45.29 encoder counts/s** on each wheel. Each wheel uses its own encoder and PI loop. Record the firmware version and settings alongside each CSV so repeat runs can be compared.
+The [Wi-Fi telemetry sketch](examples/Straight_Telemetry/) records a 10-second straight run. After uploading it, join the Wi-Fi network specified by the sketch’s `WIFI_NAME` and `WIFI_PASSWORD`, then open `http://192.168.4.1`. Start **Straight Speed PI** on a clear lane and download the CSV after the motors stop. The test commands power **150**, equivalent to **45.29 encoder counts/s** on each wheel. Each wheel uses its own encoder and PI loop. Record the firmware version and settings alongside each CSV so repeat runs can be compared.
 
-The [Obstacle-avoidance driving sketch](examples/Lab7_II/) uses the same controller with power **120** (**36.24 counts/s**) and the sonar held at its **79°** center. In RUN it pings every 120 ms, stops at 40 cm or closer, and resumes after a valid reading above 50 cm. The driving sketch can load saved `motor_cal` settings over its default gains, kick duties, and lookup tables. The telemetry sketch's loaded feedforward profile is specific to the floor test. Build each example from its own folder with its companion controller files. The driving sketch also requires U8g2 and Adafruit NeoPixel.
 
 ### Adjust Kp and Ki
 
@@ -109,16 +108,3 @@ Build [MotorController.cpp](src/MotorController.cpp) with [MotorController.h](sr
 - Call `begin()` once, then call `update()` frequently from the same task as `setTarget()` and `getStatus()`. Use the ESP32 implementation in [MotorControl.cpp](src/MotorControl.cpp) as an adapter example.
 
 The packaged Arduino examples target ESP32-S3. Arduino and STM32 ports require the matching board adapter and calibration.
-
-## Run the host tests
-
-Run these commands from the repository root with a C++11 compiler.
-
-```sh
-mkdir -p build
-c++ -std=c++11 -I ClosedLoopMotorControl/src \
-  ClosedLoopMotorControl/src/MotorController.cpp tests/test_motor_controller.cpp \
-  -o build/test_motor_controller
-c++ -std=c++11 -I ClosedLoopMotorControl/src tests/test_calibration.cpp -o build/test_calibration
-./build/test_motor_controller && ./build/test_calibration
-```
