@@ -31,11 +31,11 @@ The reference driver's forward direction is HIGH. The adapter uses 490 Hz, 10-bi
 
 The defaults come from a forward sweep on the reference car. Breakaway duty, minimum sustained speed, coast-down timing, PI tuning, and the ability to hold 77 CPS under load still need physical verification. Reverse bench results are also pending.
 
-## Lab 7 floor tuning
+## Floor tuning
 
-The [Wi-Fi telemetry sketch](examples/Lab7_II_Straight_Telemetry/) records a 10-second straight run. After uploading it, join `Lab7-Telemetry` using the sketch’s `WIFI_PASSWORD`, then open `http://192.168.4.1`. Start **Straight Speed PI** on a clear lane and download the CSV after the motors stop. The test commands power **150**, equivalent to **45.29 encoder counts/s** on each wheel. Each wheel uses its own encoder and PI loop. Record the firmware version and settings alongside each CSV so repeat runs can be compared.
+The [Wi-Fi telemetry sketch](examples/Lab7_II_Straight_Telemetry/) records a 10-second straight run. After uploading it, join the Wi-Fi network specified by the sketch’s `WIFI_NAME` and `WIFI_PASSWORD`, then open `http://192.168.4.1`. Start **Straight Speed PI** on a clear lane and download the CSV after the motors stop. The test commands power **150**, equivalent to **45.29 encoder counts/s** on each wheel. Each wheel uses its own encoder and PI loop. Record the firmware version and settings alongside each CSV so repeat runs can be compared.
 
-The [Lab7_II driving sketch](examples/Lab7_II/) uses the same controller with power **120** (**36.24 counts/s**) and the sonar held at its **79°** center. In RUN it pings every 120 ms, stops at 40 cm or closer, and resumes after a valid reading above 50 cm. The driving sketch can load saved `motor_cal` settings over its default gains, kick duties, and lookup tables. The telemetry sketch's loaded feedforward profile is specific to the floor test. Build each example from its own folder with its companion controller files. Lab7_II also requires U8g2 and Adafruit NeoPixel.
+The [Obstacle-avoidance driving sketch](examples/Lab7_II/) uses the same controller with power **120** (**36.24 counts/s**) and the sonar held at its **79°** center. In RUN it pings every 120 ms, stops at 40 cm or closer, and resumes after a valid reading above 50 cm. The driving sketch can load saved `motor_cal` settings over its default gains, kick duties, and lookup tables. The telemetry sketch's loaded feedforward profile is specific to the floor test. Build each example from its own folder with its companion controller files. The driving sketch also requires U8g2 and Adafruit NeoPixel.
 
 ### Adjust Kp and Ki
 

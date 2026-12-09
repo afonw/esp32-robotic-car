@@ -10,7 +10,7 @@ The project builds on an introductory diploma-level robotics car. It uses a four
 | --- | --- |
 | [Closed-Loop Motor Control](ClosedLoopMotorControl/) | A portable C++ speed controller, an ESP32-S3 Arduino adapter, a calibration sketch, and a serial bench-test sketch. |
 
-The [Lab 7 PI tuning notes](ClosedLoopMotorControl/#lab-7-floor-tuning) include the Wi-Fi telemetry and driving sketches, two floor-test plots, and guidance on overshoot and deadband.
+The [PI tuning notes](ClosedLoopMotorControl/#floor-tuning) include the Wi-Fi telemetry and driving sketches, two floor-test plots, and guidance on overshoot and deadband.
 
 ## Experiments and goals
 
